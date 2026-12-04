@@ -1,0 +1,3 @@
+title = "求逆序对为m长度为n的排列数量"
+tags = ["combinatorics", "dp"]
+description = "求长度为 n 且逆序对数为 m 的排列数量（O(n*sqrt(m)) 与 O(n*m) 两个版本）"

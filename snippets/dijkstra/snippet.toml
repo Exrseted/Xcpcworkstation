@@ -1,0 +1,4 @@
+title = "最短路（Dijkstra）"
+tags = ["graph", "shortest-path"]
+time_complexity = "O((n + m) log m)"
+description = "堆优化 Dijkstra 单源最短路"

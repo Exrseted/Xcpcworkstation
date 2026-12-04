@@ -1,0 +1,4 @@
+title = "求闵可夫斯基和"
+tags = ["geometry"]
+time_complexity = "O(sum n log sum n)"
+description = "极角排序求多个凸包的闵可夫斯基和"

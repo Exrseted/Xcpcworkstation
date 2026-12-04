@@ -1,0 +1,4 @@
+title = "判断一个点是否在多边形内部（射线法）"
+tags = ["geometry"]
+time_complexity = "O(n)"
+description = "射线法判断点是否在任意简单多边形内部（0外/1内/2边上）"

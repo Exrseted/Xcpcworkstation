@@ -1,0 +1,4 @@
+title = "最小圆覆盖"
+tags = ["geometry"]
+time_complexity = "O(n) 期望"
+description = "随机增量法求最小圆覆盖（全程 __int128 整数判定，无精度损失）"

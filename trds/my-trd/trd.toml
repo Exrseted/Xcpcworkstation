@@ -1,0 +1,24 @@
+name = "Algorithm Template Library"
+template = "trd-compact-color"
+author = "stacy/ synwyxcwl"
+archived = true
+
+[[chapter]]
+title = "数论"
+items = ["euler-sieve", "block-sieve", "exgcd", "fac-mod", "pollard-rho", "subset-sum-mod-m", "matrix-pow", "binom-precompute", "lucas", "exbsgs", "crt", "fibonacci-fast", "floor-sum", "lte-lemma", "min-max-inclusion-exclusion", "binomial-inversion", "inversion-count-perm", "number-theory-misc"]
+
+[[chapter]]
+title = "计算几何"
+items = ["geometry-misc", "geo-vec", "geo-cmp", "convex-hull", "polygon-area", "polygon-boundary-lattice", "segment-intersection", "point-in-polygon", "point-in-convex-hull", "in-circumcircle", "vector-angle", "minkowski-sum", "merge-convex-hull", "min-enclosing-circle"]
+
+[[chapter]]
+title = "多项式"
+items = ["lagrange-interp", "complex-num", "fft"]
+
+[[chapter]]
+title = "数据结构"
+items = ["fenwick-tree", "odt", "dual-multiset-median", "hld", "linear-basis", "discretize", "wavelet-matrix"]
+
+[[chapter]]
+title = "图论"
+items = ["dijkstra"]

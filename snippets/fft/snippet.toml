@@ -1,0 +1,4 @@
+title = "FFT"
+tags = ["polynomial"]
+time_complexity = "O(n log n)"
+description = "迭代版快速傅里叶变换多项式乘法"

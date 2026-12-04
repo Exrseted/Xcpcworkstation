@@ -1,0 +1,4 @@
+title = "递归斐波那契"
+tags = ["number-theory"]
+time_complexity = "O(log x)"
+description = "快速倍增求斐波那契数列相邻两项，附常见性质"

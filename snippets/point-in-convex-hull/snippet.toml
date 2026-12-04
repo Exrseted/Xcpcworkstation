@@ -1,0 +1,4 @@
+title = "判断一个点是否在凸包内"
+tags = ["geometry"]
+time_complexity = "O(log n)"
+description = "极角二分判断点是否在凸包内部（含边界版与严格内部版）"

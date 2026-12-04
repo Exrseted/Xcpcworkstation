@@ -1,0 +1,4 @@
+title = "面积（两倍）"
+tags = ["geometry"]
+time_complexity = "O(n)"
+description = "求闭合多边形面积的两倍（使用 __int128 防溢出）"

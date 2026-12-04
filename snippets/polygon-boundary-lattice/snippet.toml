@@ -1,0 +1,4 @@
+title = "边界格点数"
+tags = ["geometry", "number-theory"]
+time_complexity = "O(n log V)"
+description = "求多边形边界上的整点（格点）数量"

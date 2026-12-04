@@ -1,0 +1,4 @@
+title = "求两个向量的角度"
+tags = ["geometry"]
+time_complexity = "O(1)"
+description = "求向量 PA 与 PB 的夹角（弧度）"

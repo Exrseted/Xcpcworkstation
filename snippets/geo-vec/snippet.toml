@@ -1,0 +1,3 @@
+title = "向量类"
+tags = ["geometry"]
+description = "二维整点向量/点结构体，支持加减、点积 (&)、叉积 (*) 与模长平方"

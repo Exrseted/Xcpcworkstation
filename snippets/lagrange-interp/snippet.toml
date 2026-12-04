@@ -1,0 +1,4 @@
+title = "插值（拉格朗日连续点值）"
+tags = ["polynomial", "math"]
+time_complexity = "O(cnt)"
+description = "连续整数点值 0..cnt 的 O(cnt) 拉格朗日插值"

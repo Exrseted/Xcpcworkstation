@@ -1,0 +1,3 @@
+title = "ODT（珂朵莉树）"
+tags = ["data-structures"]
+description = "基于 std::set 的珂朵莉树（Old Driver Tree）区间推平与查询"

@@ -1,0 +1,16 @@
+title = "位图备忘录"
+
+[limits]
+time = "1.0 秒"
+memory = "256 MiB"
+input = "交互库调用（函数交互通信）"
+output = "交互库调用（函数交互通信）"
+
+[[test]]
+gen = "gen_random"
+args = "-n 10 {i}"
+repeat = 3
+tag = "small"
+
+[solutions.std]
+main = true

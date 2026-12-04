@@ -1,0 +1,12 @@
+build/
+.xcpc/
+
+# Cross-platform OS & build artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.exe
+*.out
+*.o
+*.obj
+*.dSYM/

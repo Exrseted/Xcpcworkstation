@@ -1,0 +1,3 @@
+title = "阶乘取模"
+tags = ["number-theory", "combinatorics"]
+description = "除去 p 因子后的阶乘取模（mod p 与 mod p^a），附 Legendre 与 Kummer 定理"

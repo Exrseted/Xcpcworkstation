@@ -1,0 +1,4 @@
+title = "判断一点是否在某三点的外接圆内"
+tags = ["geometry"]
+time_complexity = "O(1)"
+description = "判断点 D 是否在三角形 ABC 的外接圆内（0外/1内/2圆上）"

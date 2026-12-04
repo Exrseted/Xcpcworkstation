@@ -1,0 +1,3 @@
+title = "计算L-R内有多少子集和为m的倍数"
+tags = ["number-theory", "combinatorics"]
+description = "计算区间 [L, R] 内和为 m 倍数的子集数（要求 m | R - L + 1）"

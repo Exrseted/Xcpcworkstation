@@ -1,0 +1,4 @@
+title = "凸包"
+tags = ["geometry"]
+time_complexity = "O(n log n)"
+description = "Andrew 算法求二维凸包（传入 1-index，输出 0-index 首尾闭合）"

@@ -1,0 +1,4 @@
+title = "欧拉函数（线性筛）"
+tags = ["number-theory", "sieve"]
+time_complexity = "O(n)"
+description = "线性筛求欧拉函数 phi[1..n]"

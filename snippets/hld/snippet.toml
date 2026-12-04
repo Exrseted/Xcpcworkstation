@@ -1,0 +1,4 @@
+title = "树链剖分"
+tags = ["data-structures", "tree"]
+time_complexity = "O(n) 预处理 / O(log n) 查询"
+description = "重链剖分（两遍 DFS 与路径跳转求 LCA）"

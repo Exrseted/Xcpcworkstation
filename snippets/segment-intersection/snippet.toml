@@ -1,0 +1,4 @@
+title = "线段交点"
+tags = ["geometry"]
+time_complexity = "O(1)"
+description = "跨立实验求两线段交点"

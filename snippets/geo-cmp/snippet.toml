@@ -1,0 +1,3 @@
+title = "Cmp（几何排序）"
+tags = ["geometry"]
+description = "凸包坐标排序 (cmp) 与极角排序 (cmp1) 比较器"

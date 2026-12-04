@@ -1,0 +1,4 @@
+title = "BIT（树状数组）"
+tags = ["data-structures"]
+time_complexity = "O(log n)"
+description = "树状数组（单点修改、区间查询与树上倍增求第 k 小）"

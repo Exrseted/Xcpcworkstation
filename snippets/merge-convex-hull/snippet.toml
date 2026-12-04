@@ -1,0 +1,4 @@
+title = "合并凸包"
+tags = ["geometry"]
+time_complexity = "O(|A| + |B|)"
+description = "线性归并两个凸包的边向量求合并凸包（闵可夫斯基和）"

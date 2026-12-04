@@ -1,0 +1,4 @@
+title = "线性基"
+tags = ["data-structures", "math"]
+time_complexity = "O(log V)"
+description = "异或线性基，支持插入、最值、存在性、合并与 rebuild 后第 k 小/大查询"

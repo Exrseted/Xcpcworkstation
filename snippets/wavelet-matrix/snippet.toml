@@ -1,0 +1,4 @@
+title = "小波矩阵"
+tags = ["data-structures"]
+time_complexity = "O(n log V) 建树 / O(log V) 查询"
+description = "小波矩阵（支持区间第 k 小、区间 < u / <= u 计数及区间最大异或）"

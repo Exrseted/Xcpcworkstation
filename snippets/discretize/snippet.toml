@@ -1,0 +1,4 @@
+title = "离散化"
+tags = ["data-structures", "misc"]
+time_complexity = "O(n log n)"
+description = "数组保序 0-index 离散化"

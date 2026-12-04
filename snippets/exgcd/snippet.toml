@@ -1,0 +1,4 @@
+title = "Exgcd（扩展欧几里得）"
+tags = ["number-theory"]
+time_complexity = "O(log min(a, b))"
+description = "扩展欧几里得求 ax + by = gcd(a, b) 与逆元"

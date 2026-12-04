@@ -1,0 +1,4 @@
+title = "exBSGS"
+tags = ["number-theory"]
+time_complexity = "O(sqrt(mod))"
+description = "BSGS 与扩展 BSGS 求解离散对数 b^x ≡ n (mod mod)"

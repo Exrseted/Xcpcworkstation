@@ -1,0 +1,4 @@
+title = "Pollard-Rho"
+tags = ["number-theory", "factorization"]
+time_complexity = "O(n^{1/4})"
+description = "64位整数 Miller-Rabin 素性测试与 Pollard-Rho 质因数分解"

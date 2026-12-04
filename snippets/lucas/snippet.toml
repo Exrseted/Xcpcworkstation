@@ -1,0 +1,4 @@
+title = "Lucas 定理"
+tags = ["combinatorics", "number-theory"]
+time_complexity = "O(p + log_p n)"
+description = "Lucas 定理求 C(n, k) mod p（p 为较小素数）"

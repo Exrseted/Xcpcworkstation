@@ -1,0 +1,9 @@
+title = "块筛与杜教筛"
+tags = ["number-theory", "sieve"]
+time_complexity = "O(n^(2/3))"
+space_complexity = "O(sqrt(n))"
+description = "数论分块前缀和容器 BS、Dirichlet 卷积块筛 bs_cov 与杜教筛 du_s"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"
