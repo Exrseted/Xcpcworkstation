@@ -1,0 +1,9 @@
+title = "PN 筛（Powerful Number 筛）"
+tags = ["number-theory", "sieve"]
+time_complexity = "O(n^(2/3)) 或 O(sqrt(n))"
+space_complexity = "O(sqrt(n))"
+description = "Powerful Number 筛求积性函数前缀和（配合 block-sieve 块筛/杜教筛使用）"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"
