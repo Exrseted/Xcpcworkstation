@@ -1,0 +1,9 @@
+title = "Min_25 筛"
+tags = ["number-theory", "sieve"]
+time_complexity = "O(n^(3/4)/log n)"
+space_complexity = "O(sqrt(n))"
+description = "Min_25 筛求积性函数前缀和（含第一步质数块筛 pri_sum、第二步 DFS/倒序 DP 及完整求解流程，依赖 block-sieve）"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"

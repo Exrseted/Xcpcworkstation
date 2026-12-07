@@ -187,25 +187,55 @@ $$G_k(m) := \sum_{i=2}^{m} \big[\operatorname{lpf}(i) > p_k \;\lor\; \operatorna
 
 $$F_k(m) = \sum_{i=2}^{m} \big[\operatorname{lpf}(i) \ge p_k\big]\, f(i)$$
 
-把 $[2, m]$ 中满足 $\operatorname{lpf}(i) \ge p_k$ 的数分成**质数**和**合数**两部分：
+把 $[2, m]$ 中满足 $\operatorname{lpf}(i) \ge p_k$ 的数分成**质数**和**合数**两部分（假设 $m \ge p_k$，否则直接触发边界返回 $0$）：
 
-1. **质数部分**：满足 $p_k \le p \le m$ 的所有质数，贡献和为：
+1. **质数部分**：满足 $p_k \le p \le m$ 的所有质数。
+   因为 $m \ge p_k > p_{k-1}$，前 $k - 1$ 个质数全都在 $[2, m]$ 中，用总质数和扣掉它们即可：
    $$F_{\mathrm{prime}}(m) - F_{\mathrm{prime}}(p_{k-1}) = F_{\mathrm{prime}}(m) - \text{spf}[k - 1]$$
 
-2. **合数部分**：枚举合数的最小质因子 $p_i$（$i \ge k$ 且 $p_i^2 \le m$）及其次数 $c \ge 1$。
-   把 $p_i^c$ 从这个合数里除掉后，有两种可能：
-   - 除完变成 $1$（即这个合数本身是质数幂 $p_i^c$，要求 $c \ge 2$，因为 $c = 1$ 是质数已经在上面算过）：贡献 $f(p_i^c)$；
-   - 除完剩下 $y \ge 2$（此时 $\operatorname{lpf}(y) \ge p_{i+1}$，且 $\gcd(p_i^c, y) = 1$）：由 $f$ 的**普通积性**（注意第二步不再需要完全积性！），这部分总贡献为 $f(p_i^c) \cdot F_{i+1}(\lfloor m / p_i^c \rfloor)$。
+2. **合数部分**：任意一个满足 $\operatorname{lpf}(x) \ge p_k$ 的合数 $x \in [2, m]$，把它的**最小质因子** $p_i$ 全部提出来，都可以**唯一**写成
+   $$x = p_i^c \cdot y \qquad (i \ge k,\; c \ge 1,\; p_i \nmid y)$$
+   - **为什么只需枚举 $p_i^2 \le m$？** 合数至少有两个质因子，最小质因子为 $p_i$ 的最小合数就是 $p_i^2$；若 $p_i^2 > m$，区间 $[2, m]$ 中根本没有这类合数。
+   - **为什么必须把 $p_i$ 一次性提完（$p_i \nmid y$）？** 提完之后一定有 $\gcd(p_i^c, y) = 1$，所以可以直接用 $f$ 的**普通积性** $f(p_i^c \cdot y) = f(p_i^c) f(y)$（注意：第二步不再需要完全积性！），并且保证剩下的 $y$ 不会再含 $p_i$，从而避免重复计数。
+   - 接下来按剩下的 $y$ 分两种情况：
+     - **$y = 1$（纯质数幂 $x = p_i^c$）**：要求 $c \ge 2$（因为 $c = 1$ 时 $x = p_i$ 是质数，已经在上面的质数部分算过），贡献为 $f(p_i^c)$，用艾弗森括号统一写作 $[c > 1]\,f(p_i^c)$。
+     - **$y \ge 2$（还含有更大的质因子）**：由于 $p_i$ 是 $x$ 的最小质因子且已提完，必有 $\operatorname{lpf}(y) \ge p_{i+1}$，且 $2 \le y \le \lfloor m / p_i^c \rfloor$。把所有合法 $y$ 的 $f(y)$ 加起来，**恰好就是子问题 $F_{i+1}(\lfloor m / p_i^c \rfloor)$ 的定义**，再乘上 $f(p_i^c)$，这部分总贡献为 $f(p_i^c) \cdot F_{i+1}(\lfloor m / p_i^c \rfloor)$。
 
-把两部分加起来：
+把质数部分和合数部分合在一起，得到原始递推式：
 
 $$F_k(m) = \big(F_{\mathrm{prime}}(m) - \text{spf}[k - 1]\big) + \sum_{\substack{i \ge k \\ p_i^2 \le m}} \sum_{\substack{c \ge 1 \\ p_i^c \le m}} f(p_i^c)\left([c > 1] + F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right)\right)$$
 
-**再做一步小化简（与 OI Wiki 对齐）**：
-对于最后一个满足 $p_i^c \le m < p_i^{c+1}$ 的指数 $c$，有 $\lfloor m / p_i^c \rfloor < p_i < p_{i+1}$，因此 $F_{i+1}(\lfloor m / p_i^c \rfloor) = 0$。
-于是可以把“纯质数幂 $f(p_i^{c+1})$”和“乘以更小规模递归 $f(p_i^c) F_{i+1}(\lfloor m / p_i^c \rfloor)$”配成一对，循环条件直接写成 $p_i^{c+1} \le m$：
+#### 详细推导：如何把内层求和化简为 $p_i^{c+1} \le m$（与 OI Wiki 对齐）？
+
+固定一个满足 $p_i^2 \le m$ 的质数 $p_i$，记 $C$ 为满足 $p_i^C \le m$ 的**最大正整数**（因为 $p_i^2 \le m$，必有 $C \ge 2$）。先把内层求和拆成两部分：
+
+$$\sum_{c=1}^{C} f(p_i^c)\left([c > 1] + F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right)\right) = \underbrace{\sum_{c=2}^{C} f(p_i^c)}_{(1)} \;+\; \underbrace{\sum_{c=1}^{C} f(p_i^c)\, F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right)}_{(2)}$$
+
+- **对 $(1)$ 做下标平移**：令 $c' = c - 1$，当 $c$ 从 $2$ 取到 $C$ 时，$c'$ 从 $1$ 取到 $C - 1$；再把哑变量 $c'$ 重新记回 $c$：
+  $$\sum_{c=2}^{C} f(p_i^c) = \sum_{c=1}^{C-1} f(p_i^{c+1})$$
+- **对 $(2)$ 去掉恒为 $0$ 的最后一项 $c = C$**：由 $C$ 的最大性可知 $p_i^{C+1} > m$，两边同除以 $p_i^C$ 得
+  $$\left\lfloor \frac{m}{p_i^C} \right\rfloor < p_i < p_{i+1}$$
+  这说明区间 $\big[2,\, \lfloor m / p_i^C \rfloor\big]$ 里没有任何数的最小质因子能 $\ge p_{i+1}$，因此 $F_{i+1}\!\left(\lfloor m / p_i^C \rfloor\right) = 0$。把 $c = C$ 这项丢掉后，上界同样变成 $C - 1$：
+  $$\sum_{c=1}^{C} f(p_i^c)\, F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right) = \sum_{c=1}^{C-1} f(p_i^c)\, F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right)$$
+- **把 $(1)$ 和 $(2)$ 合并回同一个循环**：现在两者的枚举范围完全相同，都是 $1 \le c \le C - 1$。而 $c \le C - 1 \iff c + 1 \le C \iff p_i^{c+1} \le m$，于是合并得到最终化简式：
 
 $$F_k(m) = \big(F_{\mathrm{prime}}(m) - \text{spf}[k - 1]\big) + \sum_{\substack{i \ge k \\ p_i^2 \le m}} \sum_{\substack{c \ge 1 \\ p_i^{c+1} \le m}} \left(f(p_i^c)\, F_{i+1}\!\left(\left\lfloor \frac{m}{p_i^c} \right\rfloor\right) + f(p_i^{c+1})\right)$$
+
+> **用具体例子一眼看懂（取 $m = 20,\; p_i = 2$，此时 $p_{i+1} = 3,\; C = 4$）**：
+> $[2, 20]$ 中以 $2$ 为最小质因子的合数共有 $9$ 个：$\{4, 6, 8, 10, 12, 14, 16, 18, 20\}$。
+>
+> - **化简前**（按 $c = 1, 2, 3, 4$ 展开）：
+>   - $c = 1$：$f(2) F_2(10)$（对应 $2 \times \{3, 5, 7, 9\} = \{6, 10, 14, 18\}$；无纯质数幂）
+>   - $c = 2$：$f(4) F_2(5) + f(4)$（对应 $4 \times \{3, 5\} = \{12, 20\}$ 和纯质数幂 $4$）
+>   - $c = 3$：$f(8) F_2(2) + f(8)$（$F_2(2) = 0$，只剩纯质数幂 $8$）
+>   - $c = 4$：$f(16) F_2(1) + f(16)$（$F_2(1) = 0$，只剩纯质数幂 $16$）
+> - **错位配对后**（按 $c = 1, 2, 3$，即 $2^{c+1} \le 20$ 展开）：
+>   - $c = 1$：$f(2) F_2(10) + f(4)$
+>   - $c = 2$：$f(4) F_2(5) + f(8)$
+>   - $c = 3$：$f(8) F_2(2) + f(16)$
+>
+> 两边只是把 $f(4), f(8), f(16)$ 往前挪了一格，同时省掉了必为 $0$ 的 $f(16)F_2(1)$，涵盖的 $9$ 个合数完全一致！
+> 在代码里写 `for (int c = 1; pw <= m / p; ++c)` 既少做一次无意义的递归，又能保证 `pw * p` 永不大于 $m$、天然防溢出。
 
 边界条件：当 $m < p_k$ 或 $m \le 1$ 时，$F_k(m) = 0$。
 

@@ -5,7 +5,7 @@ archived = true
 
 [[chapter]]
 title = "数论"
-items = ["euler-sieve", "block-sieve", "pn-sieve", "exgcd", "fac-mod", "pollard-rho", "subset-sum-mod-m", "matrix-pow", "binom-precompute", "lucas", "exbsgs", "crt", "fibonacci-fast", "floor-sum", "lte-lemma", "min-max-inclusion-exclusion", "binomial-inversion", "inversion-count-perm", "number-theory-misc"]
+items = ["euler-sieve", "block-sieve", "pn-sieve", "min25-sieve", "exgcd", "fac-mod", "pollard-rho", "subset-sum-mod-m", "matrix-pow", "binom-precompute", "lucas", "exbsgs", "crt", "fibonacci-fast", "floor-sum", "lte-lemma", "min-max-inclusion-exclusion", "binomial-inversion", "inversion-count-perm", "number-theory-misc"]
 
 [[chapter]]
 title = "计算几何"
