@@ -1,0 +1,5 @@
+title = "星海航道"
+
+[limits]
+time = "1.0 秒"
+memory = "256 MiB"
