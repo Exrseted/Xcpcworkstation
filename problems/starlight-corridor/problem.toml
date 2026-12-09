@@ -1,5 +1,110 @@
 title = "星海航道"
+tags = ["geometry", "convex-hull", "probability"]
 
 [limits]
 time = "1.0 秒"
 memory = "256 MiB"
+
+[package]
+checker = "rcmp9"
+
+[[test]]
+file = "tests/edge-01.in"
+tag = "edge"
+
+[[test]]
+gen = "gen_random"
+args = "--t 20 --sum-n 250 --max-coord 10 --mode mixed 1"
+tag = "small"
+
+[[test]]
+gen = "gen_random"
+args = "--t 20 --sum-n 300 --max-coord 1000 --mode mixed 2"
+tag = "small"
+
+[[test]]
+gen = "gen_random"
+args = "--t 15 --sum-n 250 --max-coord 1000000000 --mode mixed 3"
+tag = "small"
+
+[[test]]
+gen = "gen_random"
+args = "--t 30 --sum-n 20000 --max-coord 1000000000 --mode mixed 1"
+tag = "medium"
+
+[[test]]
+gen = "gen_random"
+args = "--t 10000 --sum-n 200000 --max-coord 1000000000 --mode skew_t 1"
+tag = "many_t"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 200000 --max-coord 1000000000 --mode uniform 1"
+tag = "max"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 200000 --max-coord 1000000000 --mode circle_noisy 1"
+tag = "max"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 200000 --max-coord 1000000000 --mode same_point 1"
+tag = "max"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 200000 --max-coord 100 --mode uniform 1"
+tag = "max"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 20000 --max-coord 1000000000 --mode collinear_origin 1"
+tag = "max"
+
+[[test]]
+gen = "gen_random"
+args = "--t 1 --sum-n 20000 --max-coord 1000000000 --mode collinear_offset 1"
+tag = "max"
+
+[[test]]
+gen = "gen_hull"
+args = "--n 50000 --mode quarter_arc 1"
+tag = "max_hull"
+
+[[test]]
+gen = "gen_hull"
+args = "--n 200000 --mode full_arc 1"
+tag = "max_hull"
+
+[[test]]
+gen = "gen_hull"
+args = "--n 20000 --mode thin_needle 1"
+tag = "hack"
+
+[[test]]
+gen = "gen_hull"
+args = "--n 20000 --mode anti_int_overflow 1"
+tag = "hack"
+
+[solutions.std]
+main = true
+
+[solutions.brute]
+expect = "ac"
+tags = ["sample", "edge", "small"]
+
+[solutions.wa_no_sym]
+expect = "wa"
+
+[solutions.wa_int_overflow]
+expect = "wa"
+
+[solutions.wa_float]
+expect = "wa"
+
+[solutions.wa_grid_integral]
+expect = "wa"
+
+[solutions.tle_jarvis]
+expect = "tle"
