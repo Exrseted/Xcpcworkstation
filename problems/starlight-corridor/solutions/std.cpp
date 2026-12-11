@@ -5,6 +5,13 @@
 
 using namespace std;
 
+#define int long long
+using ll = long long;
+using db = long double;
+using i128 = __int128;
+#define fu(a, b, c) for (int a = (b); a <= (c); ++a)
+#define fd(a, b, c) for (int a = (b); a >= (c); --a)
+
 struct FastInput {
     static constexpr size_t BUF_SIZE = 1 << 20;
     char buf[BUF_SIZE];
@@ -20,9 +27,9 @@ struct FastInput {
     }
 
     template <typename T>
-    bool read_int(T& out) {
+    inline bool read_int(T& out) {
         char c = next_char();
-        while (c && (c <= ' ')) c = next_char();
+        while (c && c <= ' ') c = next_char();
         if (!c) return false;
         bool neg = false;
         if (c == '-') {
@@ -39,71 +46,89 @@ struct FastInput {
     }
 } fin;
 
-struct Point {
-    long long x, y;
-    bool operator<(const Point& o) const {
-        return x < o.x || (x == o.x && y < o.y);
+struct vec {
+    int x, y;
+    vec(int _ = 0, int __ = 0) : x(_), y(__) {}
+    inline vec operator-(const vec& other) const {
+        return {x - other.x, y - other.y};
     }
-    bool operator==(const Point& o) const {
-        return x == o.x && y == o.y;
+    inline vec operator+(const vec& other) const {
+        return {x + other.x, y + other.y};
+    }
+    inline i128 operator*(const vec& other) const {
+        return (i128)x * other.y - (i128)y * other.x;
+    }
+    inline bool operator==(const vec& other) const {
+        return x == other.x && y == other.y;
+    }
+    inline i128 len2() const {
+        return (i128)x * x + (i128)y * y;
     }
 };
 
-static inline __int128 cross(const Point& a, const Point& b, const Point& c) {
-    return (__int128)(b.x - a.x) * (c.y - a.y) - (__int128)(b.y - a.y) * (c.x - a.x);
+inline bool cmp(const vec& a, const vec& b) {
+    if (a.x == b.x) return a.y < b.y;
+    return a.x < b.x;
 }
 
-int main() {
+inline vector<vec> hull(vector<vec>& p) {
+    // 传入 1-index，输出 0-index 且首尾闭合
+    sort(p.begin() + 1, p.end(), cmp);
+    p.erase(unique(p.begin() + 1, p.end()), p.end());
+
+    int n = (int)p.size() - 1;
+    if (n <= 1) {
+        return n == 1 ? vector<vec>{p[1]} : vector<vec>{};
+    }
+
+    int top = 0;
+    vector<int> vis(n + 1, 0), stk(n + 5, 0);
+    stk[++top] = 1;
+    fu(i, 2, n) {
+        while (top >= 2 && ((p[stk[top]] - p[stk[top - 1]]) * (p[i] - p[stk[top]])) <= 0) {
+            vis[stk[top--]] = 0;
+        }
+        vis[i] = 1;
+        stk[++top] = i;
+    }
+    int tmp = top;
+    fd(i, n - 1, 1) {
+        if (vis[i]) continue;
+        while (top > tmp && ((p[stk[top]] - p[stk[top - 1]]) * (p[i] - p[stk[top]])) <= 0) {
+            vis[stk[top--]] = 0;
+        }
+        vis[i] = 1;
+        stk[++top] = i;
+    }
+
+    vector<vec> as;
+    as.reserve(top);
+    fu(i, 1, top) as.push_back(p[stk[i]]);
+    return as;
+}
+
+signed main() {
     int T;
     if (!fin.read_int(T)) return 0;
 
-    const long double PI = acosl(-1.0L);
-    vector<Point> pts;
-    vector<Point> lower;
-    pts.reserve(400005);
-    lower.reserve(400005);
-
+    const db TWO_PI = 2.0L * acosl(-1.0L);
     while (T--) {
         int n;
         fin.read_int(n);
-        pts.clear();
-        for (int i = 0; i < n; ++i) {
-            long long x, y;
-            fin.read_int(x);
-            fin.read_int(y);
-            pts.push_back({x, y});
-            pts.push_back({-x, -y});
+        vector<vec> p(2 * n + 1);
+        fu(i, 1, n) {
+            fin.read_int(p[i].x);
+            fin.read_int(p[i].y);
+            p[n + i] = {-p[i].x, -p[i].y};
         }
 
-        sort(pts.begin(), pts.end());
-        pts.erase(unique(pts.begin(), pts.end()), pts.end());
-
-        if (pts.size() <= 1) {
-            printf("0.000000000000\n");
-            continue;
+        vector<vec> hp = hull(p);
+        db L = 0.0L;
+        int m = (int)hp.size();
+        fu(i, 1, m - 1) {
+            L += sqrtl((db)(hp[i] - hp[i - 1]).len2());
         }
-
-        lower.clear();
-        for (const auto& p : pts) {
-            while (lower.size() >= 2 && cross(lower[lower.size() - 2], lower.back(), p) <= 0) {
-                lower.pop_back();
-            }
-            lower.push_back(p);
-        }
-
-        long double half_perim = 0.0L;
-        long double comp = 0.0L;
-        for (size_t i = 0; i + 1 < lower.size(); ++i) {
-            const auto& a = lower[i];
-            const auto& b = lower[i + 1];
-            long double len = hypotl((long double)(b.x - a.x), (long double)(b.y - a.y));
-            long double y = len - comp;
-            long double t = half_perim + y;
-            comp = (t - half_perim) - y;
-            half_perim = t;
-        }
-
-        printf("%.12Lf\n", half_perim / PI);
+        printf("%.13Lf\n", L / TWO_PI);
     }
     return 0;
 }
