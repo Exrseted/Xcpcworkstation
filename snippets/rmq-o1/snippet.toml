@@ -1,0 +1,9 @@
+title = "O(1) RMQ"
+tags = ["data-structures", "rmq"]
+time_complexity = "O(n) 预处理 / O(1) 查询"
+space_complexity = "O(n)"
+description = "线性预处理、O(1) 查询静态区间最值（RMQ）"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"
