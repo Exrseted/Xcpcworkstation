@@ -1,0 +1,9 @@
+title = "O(1) LCA（Schieber-Vishkin）"
+tags = ["data-structures", "tree", "lca"]
+time_complexity = "O(n) 预处理 / O(1) 查询"
+space_complexity = "O(n)"
+description = "基于位运算与中序编码（Schieber-Vishkin）的线性预处理、O(1) 查询最近公共祖先"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"
