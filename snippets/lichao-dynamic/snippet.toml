@@ -1,0 +1,9 @@
+title = "李超线段树（动态开点直线）"
+tags = ["data-structures", "segment-tree", "lichao"]
+time_complexity = "O(log V) 插入 / O(log V) 查询"
+space_complexity = "O(n log V)"
+description = "动态开点维护大值域 [L, R] 全局直线 y = kx + b 最大值"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"

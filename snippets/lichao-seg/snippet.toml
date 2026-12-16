@@ -1,0 +1,9 @@
+title = "李超线段树（区间线段）"
+tags = ["data-structures", "segment-tree", "lichao"]
+time_complexity = "O(log^2 n) 插入 / O(log n) 查询"
+space_complexity = "O(n)"
+description = "维护区间 [l, r] 内实数线段与单点最值及最小编号（P4097 模板）"
+
+[[verify]]
+kind = "self"
+file = "test.cpp"

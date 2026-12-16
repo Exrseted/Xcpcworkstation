@@ -17,7 +17,7 @@ items = ["lagrange-interp", "complex-num", "fft"]
 
 [[chapter]]
 title = "数据结构"
-items = ["fenwick-tree", "odt", "dual-multiset-median", "hld", "lca-o1", "rmq-o1", "linear-basis", "discretize", "wavelet-matrix"]
+items = ["fenwick-tree", "odt", "dual-multiset-median", "hld", "lca-o1", "rmq-o1", "lichao-seg", "lichao-dynamic", "linear-basis", "discretize", "wavelet-matrix"]
 
 [[chapter]]
 title = "图论"
