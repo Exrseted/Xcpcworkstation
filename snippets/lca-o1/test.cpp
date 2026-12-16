@@ -37,7 +37,7 @@ struct BruteLCA{
 
 void run_tree(int n,int rt,const vector<pair<int,int>>& edges,int qcnt,mt19937& rng){
     t=1;
-    s[0]=0;
+    ds[0]={0,0};
     vector<vector<int>> adj(n+1);
     for(int i=1;i<=n;i++) g[i].clear();
     for(auto [u,v]:edges){
@@ -46,7 +46,7 @@ void run_tree(int n,int rt,const vector<pair<int,int>>& edges,int qcnt,mt19937& 
         adj[u].push_back(v);
         adj[v].push_back(u);
     }
-    build(rt,0);
+    build(rt);
     BruteLCA brute(n,rt,adj);
     if(n<=80){
         for(int u=1;u<=n;u++){
