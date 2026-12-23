@@ -1,7 +1,6 @@
 name = "Algorithm Template Library"
 template = "trd-compact-color"
 author = "stacy/ synwyxcwl"
-archived = true
 
 [[chapter]]
 title = "数论"
@@ -22,3 +21,7 @@ items = ["fenwick-tree", "odt", "dual-multiset-median", "hld", "lca-o1", "rmq-o1
 [[chapter]]
 title = "图论"
 items = ["dijkstra"]
+
+[[chapter]]
+title = "动态规划"
+items = ["subset-sum"]

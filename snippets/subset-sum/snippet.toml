@@ -2,7 +2,7 @@ title = "O(S) 整数子集和"
 tags = ["dp", "subset-sum"]
 time_complexity = "O(S)"
 space_complexity = "O(S)"
-description = "确定性 O(S) 整数子集和（基于差集与上一个元素公差的等差数列延伸），返回每个和的最早可达下标并支持还原方案"
+description = "确定性 O(S) 整数子集和，返回每个和的最早可达下标并支持还原方案"
 
 [[verify]]
 kind = "self"
